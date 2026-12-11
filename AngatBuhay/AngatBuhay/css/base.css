@@ -1,0 +1,90 @@
+/* ==========================================================================
+   base.css – design tokens, reset, typography
+   ========================================================================== */
+
+:root {
+  --teal: #14aebb;
+  --teal-light: #54bec3;
+  --pink: #fa3b99;
+  --cream: #fffbf4;
+  --card: #fff;
+  --text: #7a7a7a;
+  --line: #cbd5e0;
+  --error: #e53e3e;
+  --shadow-lg: 0 0 24px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 0 24px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.15);
+  --navy: #234560;
+  --pink-soft: #ff78d2;
+  --heading: #2d3748;
+  --font: Rubik, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cream: #1d1a17;
+    --card: #2a2623;
+    --text: #c9c4bd;
+    --line: #4a4540;
+    --heading: #f1ece5;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cream: #1d1a17;
+  --card: #2a2623;
+  --text: #c9c4bd;
+  --line: #4a4540;
+  --heading: #f1ece5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--cream);
+  color: var(--text);
+  font: 400 15px/1.8 var(--font);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+h2 {
+  color: var(--pink);
+  font-weight: 600;
+  font-size: 25px;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
