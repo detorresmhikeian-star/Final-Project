@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angat Buhay Donation Hub – Landing Page</title>
+  <meta name="description" content="A donation, transparency and rewards web app MVP that supports SDG 1, 2, 4 and 17.">
+  <style>
+    :root{
+      --teal:#14aebb; --teal-d:#0e8791; --pink:#fa3b99; --navy:#1f2a44;
+      --bg:#fff9f2; --card:#fff; --ink:#2b3445; --mute:#667085; --line:#e6e0d8;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#14181f; --card:#1d232d; --ink:#e8ecf2; --mute:#a3acba; --line:#2d3644; --navy:#e8ecf2; --teal-d:#4fd0db; }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    a{color:var(--teal-d)}
+    img{max-width:100%;display:block}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+    header.top{background:var(--teal);color:#fff}
+    header.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px}
+    header.top b{font-size:1.1rem;letter-spacing:.04em}
+    nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:.95rem}
+    nav a:hover{text-decoration:underline}
+    .hero{background:linear-gradient(135deg,var(--teal),#4bc3a8);color:#fff;padding:56px 0 64px}
+    .hero h1{margin:0 0 12px;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15}
+    .hero p{max-width:640px;font-size:1.1rem;margin:0 0 24px}
+    .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff;color:#fff;margin:0 8px 8px 0}
+    .btn.solid{background:var(--pink);border-color:var(--pink)}
+    .btn:hover{opacity:.9}
+    section{padding:48px 0}
+    section h2{color:var(--pink);margin:0 0 8px;font-size:1.8rem}
+    .lead{color:var(--mute);margin:0 0 24px;max-width:720px}
+    .grid{display:grid;gap:16px}
+    .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .card h3{margin:0 0 6px;color:var(--teal-d);font-size:1.1rem}
+    .card p{margin:0}
+    .sdg{display:flex;gap:14px;align-items:flex-start}
+    .sdg .n{flex:none;width:54px;height:54px;border-radius:10px;color:#fff;font-weight:700;font-size:1.4rem;display:grid;place-items:center}
+    .s1{background:#e5243b}.s2{background:#dda63a}.s4{background:#c5192d}.s17{background:#19486a}
+    ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+    ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 64px;margin-bottom:12px;position:relative}
+    ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+    ol.steps b{color:var(--teal-d)}
+    figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    figure img{width:100%;height:240px;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+    figcaption{padding:12px 16px;font-size:.92rem;color:var(--mute)}
+    figcaption b{color:var(--ink);display:block}
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+    th{background:var(--teal);color:#fff}
+    .tbl{overflow-x:auto}
+    .note{background:#fff3cd;color:#5c4400;border-radius:12px;padding:14px 18px;font-size:.95rem}
+    @media (prefers-color-scheme: dark){.note{background:#3a3114;color:#f3e3a6}}
+    .tags span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 6px 6px 0;font-size:.88rem}
+    footer{background:var(--teal);color:#fff;padding:28px 0;font-size:.93rem}
+    footer a{color:#fff}
+    :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>ANGAT BUHAY · DONATION HUB</b>
+    <nav aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#sdg">SDG</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#guide">User guide</a>
+      <a href="#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Give with confidence. See where your help goes.</h1>
+    <p>A web-based MVP that lets donors support Bayanihan programs, follow how their money is used, earn Angat Buhay coins and receive a donor certificate.</p>
+    <a class="btn solid" href="app/index.html">Open the live app</a>
+    <a class="btn" href="#guide">Read the user guide</a>
+  </div>
+</div>
+
+<main>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lead">Many people want to help, but donating often feels like a leap of faith.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Little visibility</h3><p>Donors rarely see which project received their money or how it was spent after they give.</p></div>
+      <div class="card"><h3>One-time giving</h3><p>With no feedback or recognition, a single donation seldom turns into lasting involvement.</p></div>
+      <div class="card"><h3>Hard to start small</h3><p>Students and young people with little money have few ways to take part, such as sharing or spreading the word.</p></div>
+    </div>
+    <p style="margin-top:20px"><b>Our solution:</b> one simple app where a donor can choose a specific project or the general fund, immediately see a report on where the money goes, get a certificate, and earn coins for donating, sharing and watching sponsor ads that can be redeemed for Angat Buhay merchandise.</p>
+  </div>
+</section>
+
+<section id="sdg" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Sustainable Development Goals</h2>
+    <p class="lead">The projects shown in the app (nutrition, livelihood, early education and disaster relief) map to these goals.</p>
+    <div class="grid g2">
+      <div class="card sdg"><div class="n s1">1</div><div><h3>No Poverty</h3><p>Livelihood programs such as greenhouses and demo farms help families earn a steady income.</p></div></div>
+      <div class="card sdg"><div class="n s2">2</div><div><h3>Zero Hunger</h3><p>Community gardens and nutrition workshops (Hapag ng Ani) fight child malnutrition.</p></div></div>
+      <div class="card sdg"><div class="n s4">4</div><div><h3>Quality Education</h3><p>Small Spaces, Big Beginnings supports learning spaces for young Filipino learners.</p></div></div>
+      <div class="card sdg"><div class="n s17">17</div><div><h3>Partnerships for the Goals</h3><p>Donors, volunteers and partners work together through the Bayanihan spirit.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Core workflow</h2>
+    <p class="lead">The workflow runs end to end in the browser: choose a project → donate → get a report, certificate and coins → redeem a prize.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Specific or nonspecific donation</h3><p>Pick one of five example projects or give to the general fund, with a validated donation form.</p></div>
+      <div class="card"><h3>Transparent reports</h3><p>See total donated, projects supported, status, milestones, details and fund allocation per project.</p></div>
+      <div class="card"><h3>Donator's certificate</h3><p>A printable certificate (Print / Save as PDF) is created after the first donation.</p></div>
+      <div class="card"><h3>Angat Rewards</h3><p>₱10 = 1 coin. Share once a day (0.5 coin) or watch up to 10 ads (0.2 coin each, max 2 coins/day).</p></div>
+      <div class="card"><h3>Prize redemption</h3><p>Seven prizes from a Ballpen (100 coins) to a Bundle (10,000 coins), each with a progress bar.</p></div>
+      <div class="card"><h3>Responsive and accessible</h3><p>Works on phone and desktop, with keyboard-friendly dialogs and ARIA labels.</p></div>
+    </div>
+    <p class="tags" style="margin-top:16px"><span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>localStorage</span><span>GitHub Pages</span></p>
+    <div class="note" style="margin-top:16px"><b>Synthetic data only.</b> All donors, amounts, project figures, milestones and certificates are example data. No real payments are processed and nothing leaves your browser. Data is saved in your own browser's localStorage and can be wiped with <em>Reset demo data</em> in the profile menu.</div>
+  </div>
+</section>
+
+<section id="screens" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Taken from the deployed app. Click an image to view it full size.</p>
+    <div class="grid g3">
+      <figure><a href="assets/screenshots/01-home.png"><img src="assets/screenshots/01-home.png" alt="Home page with latest news cards" loading="lazy"></a><figcaption><b>1. Home</b>Latest stories and a call to donate.</figcaption></figure>
+      <figure><a href="assets/screenshots/02-be-involved.png"><img src="assets/screenshots/02-be-involved.png" alt="Be Involved page with Partner, Contribute and Volunteer cards" loading="lazy"></a><figcaption><b>2. Be Involved</b>Partner, Contribute or Volunteer.</figcaption></figure>
+      <figure><a href="assets/screenshots/03-projects.png"><img src="assets/screenshots/03-projects.png" alt="List of donation projects" loading="lazy"></a><figcaption><b>3. Choose a project</b>Browse projects and their status.</figcaption></figure>
+      <figure><a href="assets/screenshots/04-donation-form.png"><img src="assets/screenshots/04-donation-form.png" alt="Donation form with live coin preview" loading="lazy"></a><figcaption><b>4. Donation form</b>Validated fields with live coin preview.</figcaption></figure>
+      <figure><a href="assets/screenshots/05-thank-you.png"><img src="assets/screenshots/05-thank-you.png" alt="Thank you page showing coins earned" loading="lazy"></a><figcaption><b>5. Thank you</b>Confirmation and coins earned.</figcaption></figure>
+      <figure><a href="assets/screenshots/06-reports.png"><img src="assets/screenshots/06-reports.png" alt="Reports page with donation summary" loading="lazy"></a><figcaption><b>6. Reports</b>Where the donation goes.</figcaption></figure>
+      <figure><a href="assets/screenshots/07-certificate.png"><img src="assets/screenshots/07-certificate.png" alt="Donator's certificate" loading="lazy"></a><figcaption><b>7. Certificate</b>Printable donor certificate.</figcaption></figure>
+      <figure><a href="assets/screenshots/08-rewards.png"><img src="assets/screenshots/08-rewards.png" alt="Angat Rewards page with coins and prizes" loading="lazy"></a><figcaption><b>8. Angat Rewards</b>Earn coins and redeem prizes.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2>User guide</h2>
+    <p class="lead">Try the full workflow in about two minutes.</p>
+    <ol class="steps">
+      <li><b>Open the app.</b> Click <em>Open the live app</em> above. You are signed in as a demo user.</li>
+      <li><b>Start a donation.</b> On Home, click <em>Share the Bayanihan Spirit</em>, then <em>Donate Now</em>. Choose <b>Specific</b> (a chosen project) or <b>Nonspecific</b> (general fund) and press Continue.</li>
+      <li><b>Pick a project.</b> For a specific donation, open a project to read its details, then press <em>Donate Here</em>. (Nonspecific goes straight to the form.)</li>
+      <li><b>Fill in the form.</b> Enter an age, an email (use a fake one like <code>demo@example.com</code>) and an amount. The form shows how many coins you will earn. Submit it.</li>
+      <li><b>Get your thank-you.</b> The confirmation page shows your donation and the coins earned.</li>
+      <li><b>Check the report.</b> Open the profile icon → <em>Reports</em> to see totals, status, milestones and fund allocation.</li>
+      <li><b>Print the certificate.</b> Profile icon → <em>Certificate</em>, then <em>Print / Save as PDF</em>.</li>
+      <li><b>Earn more coins.</b> Click the coin icon → <em>Check Available Rewards?</em>. Use <em>Share link</em> (once a day) or <em>Watch ad</em> (5-second ad, up to 10 a day).</li>
+      <li><b>Redeem a prize.</b> When your balance is enough, press <em>Redeem</em> on a prize and confirm. Nothing is shipped in this demo.</li>
+      <li><b>Start over.</b> Profile icon → <em>Reset demo data</em> clears everything.</li>
+    </ol>
+
+    <h3 style="margin-top:28px;color:var(--teal-d)">Coin rules at a glance</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Action</th><th>Reward</th><th>Limit</th></tr></thead>
+        <tbody>
+          <tr><td>Donate</td><td>₱10 = 1 coin</td><td>Up to ₱10,000,000 per donation</td></tr>
+          <tr><td>Share link</td><td>0.5 coin</td><td>Once a day</td></tr>
+          <tr><td>Watch ad</td><td>0.2 coin each</td><td>10 ads a day (2 coins)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="links" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Links</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Live app (MVP)</h3><p><a href="app/index.html">Open the deployed app</a></p></div>
+      <div class="card"><h3>Source code</h3><p><a href="https://github.com/YOUR-USERNAME/angat-buhay">github.com/YOUR-USERNAME/angat-buhay</a></p></div>
+      <div class="card"><h3>README</h3><p><a href="https://github.com/YOUR-USERNAME/angat-buhay#readme">Setup, structure and notes</a></p></div>
+    </div>
+    <p style="margin-top:20px"><b>Team:</b> YOUR NAME(S) · YOUR COURSE / SECTION · YOUR SCHOOL</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    This is a student MVP built for a class requirement. It uses synthetic data only. The Angat Buhay name, logo and photos belong to their owners and are used for this school project; it is not an official site and does not take real donations.
+  </div>
+</footer>
+
+</body>
+</html>
